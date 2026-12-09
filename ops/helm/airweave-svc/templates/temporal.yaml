@@ -26,6 +26,10 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   replicas: 1
+  # auto-setup migrates the schema when it starts. Recreate stops the old server before the
+  # new one starts, so two Temporal versions never run against the same database.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: temporal
